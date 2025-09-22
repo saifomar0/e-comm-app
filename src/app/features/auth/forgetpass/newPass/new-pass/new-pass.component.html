@@ -1,0 +1,79 @@
+<form [formGroup]="new_pass" (ngSubmit)="updatePass()" class="max-w-md mx-auto px-4 py-8 bg-white rounded-xl shadow-md space-y-6">
+
+  <h2 class="text-2xl font-bold text-center text-blue-700">Reset Your Password</h2>
+
+ <div class="relative">
+  <label class="block text-sm font-medium text-gray-700">Password</label>
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    formControlName="password"
+    placeholder="Ex: Ab123456"
+    class="mt-1 block w-full p-3 pr-10 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+    required
+  />
+  <button
+    type="button"
+    class="absolute right-3 top-[38px] text-gray-500 hover:text-gray-700"
+    (click)="showPassword = !showPassword"
+    tabindex="-1"
+  >
+    <i [class]="showPassword ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+  </button>
+
+  @if (new_pass.get('password')?.errors && new_pass.get('password')?.touched) {
+    @if (new_pass.get('password')?.errors?.['required']) {
+      <p class="text-sm text-red-600 mt-1">Password is required.</p>
+    } @else if (new_pass.get('password')?.errors?.['pattern']) {
+      <p class="text-sm text-red-600 mt-1">
+        Password must contain 2 letters (1st uppercase) followed by 6 digits.
+      </p>
+    }
+  }
+</div>
+
+     
+<div class="relative">
+  <label class="block text-sm font-medium text-gray-700">Confirm Password</label>
+  <input
+    [type]="showRePassword ? 'text' : 'password'"
+    formControlName="rePassword"
+    placeholder="Re-enter your password"
+    class="mt-1 block w-full p-3 pr-10 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+    required
+  />
+  <button
+    type="button"
+    class="absolute right-3 top-[38px] text-gray-500 hover:text-gray-700"
+    (click)="showRePassword = !showRePassword"
+    tabindex="-1"
+  >
+    <i [class]="showRePassword ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+  </button>
+
+  @if (new_pass.get('rePassword')?.errors && new_pass.get('rePassword')?.touched) {
+    @if (new_pass.get('rePassword')?.errors?.['required']) {
+      <p class="text-sm text-red-600 mt-1">Confirmation is required.</p>
+    } @else if (new_pass.get('rePassword')?.errors?.['pattern']) {
+      <p class="text-sm text-red-600 mt-1">Please enter a valid confirmation password.</p>
+    }
+  }
+  @if (new_pass.errors?.['Not_Matched'] && new_pass.get('rePassword')?.touched) {
+    <p class="text-sm text-red-600 mt-1">Passwords do not match.</p>
+  }
+</div>
+
+   
+  <div class="text-center">
+    <button
+      type="submit"
+      [disabled]="!new_pass.valid || isloading()"
+      class="w-full flex justify-center items-center gap-2 px-6 py-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg disabled:bg-blue-300 disabled:cursor-not-allowed"
+    >
+      Update
+      @if(isloading()) {
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      }
+    </button>
+  </div>
+
+</form>

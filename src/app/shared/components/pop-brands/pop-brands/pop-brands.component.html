@@ -1,0 +1,32 @@
+
+
+<h2 class="mx-auto font-bold text-5xl my-12 text-blue-700 text-center">Popular Brands</h2>
+
+ 
+
+ <div class="parent grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 my-8">
+  
+@for (item of popbrands().slice(0, 8); track $index) {
+<div
+  class="max-w-sm bg-white border border-gray-200 rounded-lg text-center shadow-sm hover:shadow-lg hover:border-blue-700 transform transition duration-300 hover:scale-105"
+>
+  <div class="overflow-hidden rounded-t-lg">
+    <img
+      class="mx-auto transition-transform duration-300 hover:scale-110"
+      [src]="item.image"
+      alt="image"
+    />
+  </div>
+  <div class="p-5">
+    <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">
+      {{ item.name }}
+    </h5>
+  </div>
+</div>
+
+}
+
+</div>
+
+
+

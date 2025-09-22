@@ -1,0 +1,17 @@
+<div class="my-8 px-4 sm:px-8">  
+  <owl-carousel-o [options]="customOptions" class="my-6">
+    @for (item of images; track item._id) {
+      <ng-template carouselSlide [id]="item._id">
+        <div class="w-full h-64 sm:h-80 md:h-96 flex flex-col items-center justify-center">
+          <img
+            [src]="item.image"
+            [alt]="item.name"
+            
+            class="h-full w-full object-cover rounded-xl shadow-md"
+          />
+         
+        </div>
+      </ng-template>
+    }
+  </owl-carousel-o>
+</div>

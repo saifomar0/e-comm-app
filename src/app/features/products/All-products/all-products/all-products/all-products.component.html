@@ -1,0 +1,22 @@
+<div class="my-8">
+  <h2 class="text-blue-700 font-bold text-center my-6 text-6xl">
+    Our Products
+  </h2>
+
+ 
+  <div
+    class="parent grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mt-8"
+  >
+
+    @for (item of allproducts(); track item._id) 
+    {
+        <app-our-products [oneproduct]="item" [wishlist]="selectedPRODUCTS()" ></app-our-products>
+    }
+
+     
+   
+  </div>
+</div>
+
+
+

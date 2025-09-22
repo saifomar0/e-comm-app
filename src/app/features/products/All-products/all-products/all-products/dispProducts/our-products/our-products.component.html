@@ -1,0 +1,77 @@
+
+
+
+
+<div
+  class="group relative bg-white border border-gray-200 rounded-xl shadow-md overflow-hidden transition-shadow duration-300 hover:shadow-lg p-3 sm:p-4 md:p-5 w-full max-w-xs mx-auto"
+>
+   <div class="parent " class="absolute top-2 left-2 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-white text-red-500 rounded-full shadow-md hover:bg-red-100 transition-transform duration-300 cursor-pointer z-10"
+  >
+ <div (click)="toggleFavorite(oneproduct._id)">
+  <i
+    class="text-sm sm:text-base cursor-pointer"
+    [class.fa-solid]="isInWishlist()"
+    [class.fa-regular]="!isInWishlist()"
+    class="fa-heart text-red-600"
+  ></i>
+</div>
+ 
+ 
+   </div>
+
+ 
+  <div
+    (click)="addcard(oneproduct._id)"
+    class="absolute top-2 right-2 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-white text-blue-700 rounded-full shadow-md hover:bg-blue-100 transition-transform duration-300 cursor-pointer z-10"
+  >
+    <i class="fa-solid fa-cart-shopping text-sm sm:text-base"></i>
+  </div>
+ 
+  <div
+    [routerLink]="['/product-details', oneproduct._id]"
+    class="cursor-pointer flex flex-col items-center"
+  >
+   
+    <img
+      class="w-full h-40 sm:h-48 md:h-56 object-contain transition-transform duration-300 group-hover:scale-105"
+      [src]="oneproduct.imageCover"
+      alt="product image"
+    />
+
+     
+    <div class="w-full mt-3 sm:mt-4 text-center space-y-1 sm:space-y-2">
+      <h5 class="text-[10px] sm:text-xs font-medium text-blue-700 uppercase truncate">
+        {{ oneproduct.category.name }}
+      </h5>
+
+      <h2
+        class="text-sm sm:text-base md:text-lg font-semibold text-gray-800 truncate"
+      >
+        {{ oneproduct.title }}
+      </h2>
+
+      <div class="flex items-center justify-between mt-1 sm:mt-2">
+        
+        <span class="text-sm sm:text-base font-bold text-gray-900">
+          {{ oneproduct.price }} EGP
+        </span>
+
+        
+        <div class="flex items-center space-x-1">
+          <svg
+            class="w-4 h-4 text-yellow-400"
+            fill="currentColor"
+            viewBox="0 0 22 20"
+          >
+            <path
+              d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z"
+            />
+          </svg>
+          <span class="text-xs font-light text-gray-500">
+            {{ oneproduct.ratingsAverage }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
